@@ -1,0 +1,22 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="about-container">
+    <div class="about-content">
+        <h1>☕ Quatra Coffee</h1>
+        <p class="slogan">"Nơi hương vị đậm đà gặp gỡ sự tinh tế"</p>
+
+        <p>
+            Quatra Coffee được thành lập với niềm đam mê mang đến những ly cà phê nguyên chất,
+            giữ trọn hương vị tự nhiên và tinh túy của hạt cà phê Việt Nam. 
+        </p>
+        <p>
+            Chúng tôi luôn mong muốn mang đến trải nghiệm tuyệt vời cho khách hàng,
+            từ không gian quán đến từng sản phẩm được phục vụ.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn">Xem sản phẩm</a>
+    </div>
+
+</div>
+{% endblock %}

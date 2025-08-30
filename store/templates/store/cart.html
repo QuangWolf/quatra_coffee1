@@ -1,7 +1,6 @@
-{% load cart_filters %} 
+{% load cart_filters %}
 {% load humanize %}
 {% csrf_token %}
-
 
 {% block content %}
 <h2>🛒 Giỏ hàng của bạn</h2>
@@ -14,15 +13,33 @@
             <th style="text-align:center;">Số lượng</th>
             <th style="text-align:right;">Đơn giá</th>
             <th style="text-align:right;">Thành tiền</th>
+            <th style="text-align:center;">Thao tác</th>
         </tr>
     </thead>
     <tbody>
-        {% for item in cart.values %}
+        {% for key, item in cart.items %}
         <tr>
             <td>{{ item.name }}</td>
-            <td style="text-align:center;">{{ item.quantity }}</td>
+            
+            <!-- Form update số lượng -->
+            <td style="text-align:center;">
+                <form action="{% url 'update_cart' key %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width:50px; text-align:center;">
+                    <button type="submit">Cập nhật</button>
+                </form>
+            </td>
+
             <td style="text-align:right;">{{ item.price|floatformat:0 }} đ</td>
-            <td style="text-align:right;">{{ item.price|floatformat:0|add:"0"|mul:item.quantity|floatformat:0 }} đ</td>
+            <td style="text-align:right;">{{ item.price|mul:item.quantity|floatformat:0 }} đ</td>
+
+            <!-- Nút xóa -->
+            <td style="text-align:center;">
+                <form action="{% url 'remove_from_cart' key %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="color:red;">Xóa</button>
+                </form>
+            </td>
         </tr>
         {% endfor %}
     </tbody>
@@ -31,13 +48,15 @@
 <h3 style="text-align:right; margin-top: 20px;">
     Tổng cộng: <strong>{{ total_price|floatformat:0 }} đ</strong>
 </h3>
+
+<div style="margin-top: 20px; display:flex; justify-content:space-between;">
     <a href="{% url 'home' %}" class="btn btn-secondary">← Quay lại mua hàng</a>    
-<div style="text-align:right; margin-top: 20px;">
     <a href="{% url 'checkout' %}" class="btn btn-success">Tiến hành thanh toán</a>
 </div>
 
 {% else %}
 <p>Giỏ hàng của bạn đang trống.</p>
+    <a href="{% url 'home' %}" class="btn btn-secondary">← Quay lại mua hàng</a>  
 {% endif %}
 
 {% endblock %}

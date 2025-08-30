@@ -1,21 +1,90 @@
 {% extends 'store/base.html' %}
-{% csrf_token %}
-
 
 {% block content %}
-<h2>Thông tin đặt hàng</h2>
+<div class="checkout-container">
+    <h2>🛒 Thông tin đặt hàng</h2>
 
-<form method="post" action="{% url 'checkout' %}">
-    {% csrf_token %}
-    <label for="name">Họ tên:</label>
-    <input type="text" name="name" id="name" required><br>
+    <form method="post" action="{% url 'checkout' %}" class="checkout-form">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="name">Họ tên:</label>
+            <input type="text" name="name" id="name" placeholder="Nhập họ và tên" required>
+        </div>
 
-    <label for="email">Email:</label>
-    <input type="email" name="email" id="email" required><br>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" placeholder="Nhập email liên hệ" required>
+        </div>
 
-    <label for="address">Địa chỉ:</label>
-    <textarea name="address" id="address" required></textarea><br>
+        <div class="form-group">
+            <label for="address">Địa chỉ:</label>
+            <textarea name="address" id="address" rows="3" placeholder="Nhập địa chỉ giao hàng" required></textarea>
+        </div>
 
-    <button type="submit">Đặt hàng</button>
-</form>
+        <button type="submit" class="btn-submit">✅ Đặt hàng</button>
+    </form>
+</div>
+
+<style>
+    .checkout-container {
+        max-width: 500px;
+        margin: 30px auto;
+        padding: 25px;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        text-align: left;
+    }
+
+    .checkout-container h2 {
+        text-align: center;
+        color: #5a3714;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .form-group input, 
+    .form-group textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #5a3714;
+        box-shadow: 0 0 5px rgba(90,55,20,0.3);
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 12px;
+        background: #5a3714;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit:hover {
+        background: #7b4b1e;
+    }
+</style>
 {% endblock %}

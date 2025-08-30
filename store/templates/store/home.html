@@ -1,33 +1,56 @@
 {% extends 'store/base.html' %}
 {% load cart_filters %}
 {% load humanize %}
-{% csrf_token %}
-
-
-
-
+{% load static %}
 
 {% block content %}
 <h2>Sản phẩm nổi bật</h2>
 
+<!-- Form tìm kiếm -->
+<form method="get" action="" style="margin-bottom: 20px;">
+  <input type="text" name="q" placeholder="Tìm sản phẩm..." value="{{ request.GET.q }}">
+  <button type="submit">Tìm</button>
+    <select name="category" onchange="this.form.submit()">
+    <option value="">Tất cả</option>
+    {% for cat in categories %}
+      <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"s" %}selected{% endif %}>
+        {{ cat.name }}
+      </option>
+    {% endfor %}
+  </select>
+</form>
+
+<!-- Danh sách sản phẩm -->
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
-{% for product in products %}
+  {% for product in products %}
+    <div class="product">
+        <h3>{{ product.name }}</h3>
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        <p>{{ product.description }}</p>
+        <p><strong>{{ product.price|floatformat:0|intcomma }} ₫</strong></p>
+        <a class="btn" href="{% url 'product_detail' product.id %}">Xem chi tiết</a>
 
-<div class="product">
-    <h3>{{ product.name }}</h3>
-    <img src="{{ product.image.url }}" alt="{{ product.name }}">
-    <p>{{ product.description }}</p>
-    <p><strong>{{ product.price|floatformat:0|intcomma }} ₫</strong></p>
-    <a class="btn" href="{% url 'product_detail' product.id %}">Xem chi tiết</a>
-
-    <form method="post" action="{% url 'add_to_cart' product.id %}">
-        {% csrf_token %}
-        <button type="submit">Thêm vào giỏ</button>
-    </form>
-
-    
+        <form method="post" action="{% url 'add_to_cart' product.id %}">
+            {% csrf_token %}
+            <button type="submit">Thêm vào giỏ</button>
+        </form>
+    </div>
+  {% empty %}
+    <p>Không tìm thấy sản phẩm nào phù hợp.</p>
+  {% endfor %}
 </div>
-{% endfor %}
+
+<!-- Phân trang -->
+<div style="margin-top:20px; text-align:center;">
+  {% if products.has_previous %}
+      <a href="?q={{ request.GET.q }}&page={{ products.previous_page_number }}">← Trang trước</a>
+  {% endif %}
+
+  <span>Trang {{ products.number }} / {{ products.paginator.num_pages }}</span>
+
+  {% if products.has_next %}
+      <a href="?q={{ request.GET.q }}&page={{ products.next_page_number }}">Trang sau →</a>
+  {% endif %}
 </div>
 
 {% endblock %}

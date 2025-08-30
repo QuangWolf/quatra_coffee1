@@ -1,11 +1,9 @@
-{% csrf_token %}
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <title>Quatra Coffee</title>
-     {% load static %}
+    {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <style>
         body {
@@ -46,7 +44,9 @@
         }
         img {
             max-width: 100%;
+            height: auto;
             border-radius: 5px;
+            margin-bottom: 10px;
         }
         form input, form textarea, form button, form select {
             width: 100%;
@@ -55,34 +55,28 @@
             border: 1px solid #ccc;
             border-radius: 6px;
         }
-        form button {
+        form button, .btn {
             background-color: #654321;
             color: white;
             font-weight: bold;
             cursor: pointer;
+            border: none;
         }
-        form button:hover {
+        form button:hover, .btn:hover {
             background-color: #402108;
         }
         .btn {
             display: inline-block;
             padding: 8px 14px;
-            background-color: #654321;
-            color: white;
             text-decoration: none;
             border-radius: 5px;
         }
-        .btn:hover {
-            background-color: #402108;
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #555;
         }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
-
     </style>
 </head>
 <body>
@@ -90,8 +84,10 @@
         <h1>☕ Quatra Coffee</h1>
         <p>Thưởng thức hương vị cà phê nguyên chất mỗi ngày</p>
     </header>
+
     <nav>
         <a href="{% url 'home' %}">Trang chủ</a>
+        <a href="{% url 'about' %}">Giới thiệu</a>
         <a href="{% url 'cart' %}">Giỏ hàng</a>
         {% if user.is_authenticated %}
             <a href="{% url 'logout' %}">Đăng xuất</a>
@@ -105,5 +101,9 @@
         {% block content %}
         {% endblock %}
     </main>
+
+    <footer>
+        <p>© 2025 Quatra Coffee. All rights reserved.</p>
+    </footer>
 </body>
 </html>
